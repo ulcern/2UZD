@@ -3,6 +3,8 @@
 #include <algorithm> //sort
 #include <sstream> //istringstream eilutei skaidyti
 #include <iomanip> //setw, setprecision
+#include <random> //generuotiAtsitiktinai
+#include <limits> //numeric_limits
 
 //Galutinio balo funkcijos
 
@@ -131,15 +133,98 @@ std::istream &Studentas::readStudent(std::istream &is){
 }
 
 
-//ne nario funkcijos
-
-std::istream &operator>>(std::istream &is, Studentas &S){
-    return S.readStudent(is);
+//v1.2: skaičius nuo min iki max iš klaviatūros. Neteisingai įvedus klausiama iš naujo. false - įvestis baigėsi (EOF).
+static bool Skaityti_skaiciu(std::istream &is, int min, int max, int &rez){
+    while(!(is>>rez)||rez<min||rez>max){
+        if(is.eof())
+            return false;
+        std::cout<<"Duomuo neteisingai ivestas (galima ivesti tik sveikaji skaiciu nuo "<<min<<" iki "<<max<<"). Bandykite dar karta: ";
+        is.clear();
+        is.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
+    return true;
 }
 
+//v1.2: įvedimas ranka. Objektas pakeičiamas tik tada, kai viskas įvesta.
+std::istream &Studentas::ivestiRanka(std::istream &is){
+    std::string vardas, pavarde;
+    std::vector<int> paz;
+    int laikinas_paz, egz;
+    std::cout<<"Vardas: ";
+    if(!(is>>vardas)) return is;
+    std::cout<<"Pavarde: ";
+    if(!(is>>pavarde)) return is;
+    std::cout<<"Iveskite namu darbu pazymius (1-10). Noredami baigti, iveskite 0."<<std::endl;
+    while(true){
+        std::cout<<"Pazymys nr. "<<paz.size()+1<<": ";
+        if(!Skaityti_skaiciu(is, 0, 10, laikinas_paz)) return is;
+        if(laikinas_paz==0)
+            break;
+        paz.push_back(laikinas_paz);
+    }
+    std::cout<<"Egzamino pazymys: ";
+    if(!Skaityti_skaiciu(is, 1, 10, egz)) return is;
+    vardas_=std::move(vardas);
+    pavarde_=std::move(pavarde);
+    paz_=std::move(paz);
+    egz_=egz;
+    skaiciuoti_galutinius();
+    return is;
+}
+
+//v1.2: vardas ir pavardė įvedami, o 0-20 nd ir egzaminas sugeneruojami.
+std::istream &Studentas::generuotiAtsitiktinai(std::istream &is){
+    static std::mt19937 gen(std::random_device{}());
+    std::uniform_int_distribution<int> kiek(0, 20), pazymys(1, 10);
+    std::string vardas, pavarde;
+    std::cout<<"Vardas: ";
+    if(!(is>>vardas)) return is;
+    std::cout<<"Pavarde: ";
+    if(!(is>>pavarde)) return is;
+    vardas_=std::move(vardas);
+    pavarde_=std::move(pavarde);
+    paz_.assign(kiek(gen), 0);
+    for(int &p:paz_)
+        p=pazymys(gen);
+    egz_=pazymys(gen);
+    skaiciuoti_galutinius();
+    return is;
+}
+
+//v1.2: "Vardas Pavarde nd1 nd2 ... egz"
+std::ostream &Studentas::writeStudent(std::ostream &os) const{
+    os<<vardas_<<" "<<pavarde_;
+    for(int p:paz_)
+        os<<" "<<p;
+    os<<" "<<egz_;
+    return os;
+}
+
+
+//ne nario funkcijos
+
+//v1.2: jei srautas yra std::cin - klaviatūra (ranka arba sugeneruoti), kitaip (failas) - readStudent.
+std::istream &operator>>(std::istream &is, Studentas &S){
+    if(&is!=&std::cin)
+        return S.readStudent(is);
+    std::cout<<"Pazymius vesti ranka (1) ar sugeneruoti (2)? ";
+    int budas;
+    if(!Skaityti_skaiciu(is, 1, 2, budas))
+        return is;
+    if(budas==1)
+        return S.ivestiRanka(is);
+    return S.generuotiAtsitiktinai(is);
+}
+
+//v1.2: jei srautas yra std::cout - ekranui, kitaip (failas) - formatas, kurį vėl galima nuskaityti su >>.
 std::ostream &operator<<(std::ostream &os, const Studentas &S){
-    os<<std::setw(20)<<std::left<<S.vardas()<<std::setw(20)<<std::left<<S.pavarde()
-      <<std::fixed<<std::setprecision(2)<<S.galutinis();
+    if(&os!=&std::cout)
+        return S.writeStudent(os);
+    os<<std::setw(15)<<std::left<<S.vardas()<<std::setw(15)<<std::left<<S.pavarde()<<"ND:";
+    for(int p:S.pazymiai())
+        os<<" "<<p;
+    os<<" | Egz: "<<S.egzaminas()<<std::fixed<<std::setprecision(2)
+      <<" | Galutinis (Vid.): "<<S.galutinis()<<" | Galutinis (Med.): "<<S.mediana();
     return os;
 }
 
