@@ -1,21 +1,6 @@
 #include "skaiciavimai.h"
-//sort naudoja šias funkcijas 2 stud. palyginti: true, jei a turi eiti pries b.
-//Jei vardai vienodi, lyginamos pavardes (ir atvirkščiai).
-bool Pagal_varda(const Studentas &a, const Studentas &b){
-    if(a.vardas!=b.vardas)
-        return a.vardas<b.vardas;
-    return a.pavarde<b.pavarde;
-}
-bool Pagal_pavarde(const Studentas &a, const Studentas &b){
-    if(a.pavarde!=b.pavarde)
-        return a.pavarde<b.pavarde;
-    return a.vardas<b.vardas;
-}
-
-//Rikiuojama didėjimo tvarka pagal galutinį balą (vidurkį): mažiausias balas pirmas.
-bool Pagal_galutini(const Studentas &a, const Studentas &b){
-    return a.galutinis<b.galutinis;
-}
+//v1.1: Pagal_varda, Pagal_pavarde, Pagal_galutini, Pagal_galutini_mazejant, mediana ir galutinio balo skaičiavimas
+//perkelti į Studentas.cpp. Čia lieka tik konteinerių rikiavimas.
 
 void Rikiuoti(vector <Studentas> &Grupe, int rikiuoti){
     if(rikiuoti==1)
@@ -38,34 +23,6 @@ void Rikiuoti(list <Studentas> &Grupe, int rikiuoti){
         Grupe.sort(Pagal_galutini);
 }
 
-//Pažymiai perduodami kopija, todėl studento tikri pažymiai yra surikiuojami tik skaičiuojant medianą, o ne išsaugomi surikiuoti.
-float Rask_mediana(vector <int> paz){
-    float mediana;
-    sort(paz.begin(), paz.end());
-    if(paz.size()%2==0)
-        mediana=(float(paz[(paz.size()/2)-1])+float(paz[paz.size()/2]))/2;
-    else
-        mediana=float(paz[(paz.size()/2)]);
-    return mediana;
-}
-
-void Skaiciuoti_galutini(Studentas &S){
-    if(S.paz.empty()){
-        S.galutinis=S.egz*0.6;
-        S.mediana=S.egz*0.6;
-        return;
-    }
-    int sum=0;
-    for(int p:S.paz)
-        sum+=p;
-    S.galutinis=double(sum)/double(S.paz.size())*0.4+S.egz*0.6;
-    S.mediana=Rask_mediana(S.paz)*0.4+S.egz*0.6;
-}
-
-//v1.0: 2 strategijai. true, jei a balas didesnis, nes geriausi studentai yra pradžioje, vargsiukai, o gale.
-bool Pagal_galutini_mazejant(const Studentas &a, const Studentas &b){
-    return a.galutinis>b.galutinis;
-}
 //vector - std::sort, list - list::sort() (kaip ir Rikiuoti).
 void Rikiuoti_mazejant(vector <Studentas> &Grupe){
     sort(Grupe.begin(), Grupe.end(), Pagal_galutini_mazejant);
