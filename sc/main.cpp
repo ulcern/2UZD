@@ -5,7 +5,7 @@
 //Kai per vs studio pasileidžiu terminalą darau g++ --version
 //einu darau open ir select folder, kur kodas yra ir tada darau šitaip:
 
-//v1.1 (iš projekto aplanko, prisidėjo Studentas.cpp):
+//v1.1-v1.2 (iš projekto aplanko):
 //g++ -std=c++17 -O2 -Wall -IInclude sc/main.cpp sc/Studentas.cpp sc/ivedimas.cpp sc/skaiciavimai.cpp sc/failai.cpp -o studentai.exe; .\studentai.exe
 //arba tiesiog run.bat (CMake)
 
@@ -17,6 +17,50 @@
 #include "ivedimas.h"
 #include "skaiciavimai.h"
 #include "failai.h"
+
+//v1.2: "Rule of three" metodų ir perdengtų >> << operatorių tikrinimas (meniu 7).
+void Tikrinti_metodus(){
+    //1. Įvestis klaviatūra (cin>>S: ranka arba sugeneruoti) ir išvestis į ekraną (cout<<S)
+    Studentas s1, s3;
+    cout<<"Iveskite pirmo studento duomenis (s1):"<<endl;
+    if(!(cin>>s1)) Tikrinti_pabaiga();
+    cout<<"Iveskite antro studento duomenis (s3):"<<endl;
+    if(!(cin>>s3)) Tikrinti_pabaiga();
+    cout<<endl<<"s1: "<<s1<<endl<<"s3: "<<s3<<endl;
+
+    //2. Išvestis į failą (F<<S) ir įvestis iš failo (F>>S)
+    {
+        std::ofstream F("isvestis.txt");
+        F<<s1<<'\n'<<s3<<'\n';
+    }
+    cout<<endl<<"s1 ir s3 irasyti i isvestis.txt (F<<S). Nuskaityta is failo (F>>S):"<<endl;
+    std::ifstream F("isvestis.txt");
+    Studentas S;
+    while(F>>S)
+        cout<<S<<endl;
+
+    //3. Kopijavimo konstruktorius
+    Studentas s2(s1);
+    cout<<endl<<"Kopijavimo konstruktorius s2(s1):"<<endl<<"s2: "<<s2<<endl;
+    cout<<"s1 pazymiu adresas: "<<s1.pazymiai().data()<<", s2 pazymiu adresas: "<<s2.pazymiai().data()<<" (skirtingi - atskira kopija)"<<endl;
+
+    //4. Kopijavimo priskyrimo operatorius
+    s3=s1;
+    cout<<endl<<"Kopijavimo priskyrimas s3=s1:"<<endl<<"s3: "<<s3<<endl;
+
+    //5. Perkėlimo konstruktorius ir perkėlimo priskyrimas
+    Studentas s4(std::move(s2));
+    cout<<endl<<"Perkelimo konstruktorius s4(std::move(s2)):"<<endl<<"s4: "<<s4<<endl<<"s2: "<<s2<<" (tuscias)"<<endl;
+    s2=std::move(s4);
+    cout<<"Perkelimo priskyrimas s2=std::move(s4):"<<endl<<"s2: "<<s2<<endl<<"s4: "<<s4<<" (tuscias)"<<endl;
+
+    //6. Destruktorius
+    {
+        Studentas s5(s1);
+        cout<<endl<<"s5 bloko viduje: "<<s5<<endl;
+    } //čia kviečiamas s5 destruktorius
+    cout<<"Bloko pabaiga - s5 destruktorius iskviestas automatiskai."<<endl;
+}
 
 //v0.3: visa programa (meniu) yra šablonas. Konteineris yra vector<Studentas> arba list<Studentas>,
 //todėl tas pats kodas veikia su abiem konteineriais. konteinerio_pav - "vector" arba "list" (tik išvedimui).
@@ -33,7 +77,7 @@ void Programa(string konteinerio_pav)
         cout<<"4 - baigti ir parodyti rezultatus"<<endl;
         cout<<"5 - sugeneruoti studentu faila"<<endl;
         cout<<"6 - padalinti sugeneruotus failus i vargsiukus ir kietiakius"<<endl;
-        cout<<"7 - parodyti visu studentu adresus atmintyje"<<endl;
+        cout<<"7 - Rule of three ir >> << operatoriu tikrinimas"<<endl; //v1.2
         cout<<"Pasirinkimas: ";
         while(!(cin>>meniu)||meniu<1||meniu>7){
             Tikrinti_pabaiga();
@@ -52,17 +96,8 @@ void Programa(string konteinerio_pav)
             cout<<S.vardas()<<" "<<S.pavarde()<<", galutinis (vid.): "<<fixed<<setprecision(2)<<S.galutinis()
                 <<", objekto adresas atmintyje ("<<konteinerio_pav<<"): "<<&S<<endl;
         }
-        else if(meniu==7){
-            //v0.3: vector elementai saugomi vienas šalia kito (adresai didėja po sizeof(Studentas)),
-            //bet kai vector'iui pritrūksta vietos, visi studentai perkeliami į naują vietą ir adresai pasikeičia.
-            //list kiekvienas studentas yra atskirame mazge, todėl adresai išsibarstę, bet niekada nesikeičia.
-            if(Grupe.empty())
-                cout<<"Studentu dar nera."<<endl;
-            int nr=1;
-            for(const auto &S:Grupe)
-                cout<<nr++<<". "<<setw(20)<<left<<S.vardas()<<setw(20)<<left<<S.pavarde()<<&S<<endl;
-            cout<<"sizeof(Studentas) = "<<sizeof(Studentas)<<" baitai"<<endl;
-        }
+        else if(meniu==7) //v1.2: vietoj adresų išvedimo
+            Tikrinti_metodus();
         else if(meniu==3)
             Skaityti_faila(Grupe);
         else if(meniu==5){
