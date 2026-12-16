@@ -5,12 +5,14 @@
 //Kai per vs studio pasileidžiu terminalą darau g++ --version
 //einu darau open ir select folder, kur kodas yra ir tada darau šitaip:
 
-//čia v3:  kodui eksperimentuoti bandyk paleisti šitą:
-//g++ -std=c++17 -O2 -Wall main.cpp ivedimas.cpp skaiciavimai.cpp failai.cpp -o studentai.exe; .\studentai.exe
+//v1.1 (iš projekto aplanko, prisidėjo Studentas.cpp):
+//g++ -std=c++17 -O2 -Wall -IInclude sc/main.cpp sc/Studentas.cpp sc/ivedimas.cpp sc/skaiciavimai.cpp sc/failai.cpp -o studentai.exe; .\studentai.exe
+//arba tiesiog run.bat (CMake)
 
 // .\studentai.exe
 
 
+#include "Bibliotekos.h"
 #include "Studentas.h"
 #include "ivedimas.h"
 #include "skaiciavimai.h"
@@ -47,7 +49,7 @@ void Programa(string konteinerio_pav)
             //v0.3: šalia studento duomenų parodomas adresas, kur objektas saugomas atmintyje.
             //Grupe.back() - ką tik pridėtas studentas, & - jo adresas.
             const Studentas &S=Grupe.back();
-            cout<<S.vardas<<" "<<S.pavarde<<", galutinis (vid.): "<<fixed<<setprecision(2)<<S.galutinis
+            cout<<S.vardas()<<" "<<S.pavarde()<<", galutinis (vid.): "<<fixed<<setprecision(2)<<S.galutinis()
                 <<", objekto adresas atmintyje ("<<konteinerio_pav<<"): "<<&S<<endl;
         }
         else if(meniu==7){
@@ -58,7 +60,7 @@ void Programa(string konteinerio_pav)
                 cout<<"Studentu dar nera."<<endl;
             int nr=1;
             for(const auto &S:Grupe)
-                cout<<nr++<<". "<<setw(20)<<left<<S.vardas<<setw(20)<<left<<S.pavarde<<&S<<endl;
+                cout<<nr++<<". "<<setw(20)<<left<<S.vardas()<<setw(20)<<left<<S.pavarde()<<&S<<endl;
             cout<<"sizeof(Studentas) = "<<sizeof(Studentas)<<" baitai"<<endl;
         }
         else if(meniu==3)
@@ -220,12 +222,12 @@ void Programa(string konteinerio_pav)
             }
         }
         cout<<endl;
-        for(auto Past:Grupe){
-            cout<<setw(20)<<left<<Past.vardas<<setw(20)<<left<<Past.pavarde;
+        for(const auto &Past:Grupe){
+            cout<<setw(20)<<left<<Past.vardas()<<setw(20)<<left<<Past.pavarde();
             if(spr=="vidurki"||spr=="abu")
-                cout<<setw(18)<<left<<fixed<<setprecision(2)<<Past.galutinis;
+                cout<<setw(18)<<left<<fixed<<setprecision(2)<<Past.galutinis();
             if(spr=="mediana"||spr=="abu")
-                cout<<setw(18)<<left<<fixed<<setprecision(2)<<Past.mediana;
+                cout<<setw(18)<<left<<fixed<<setprecision(2)<<Past.mediana();
             cout<<endl;
         }
     }
