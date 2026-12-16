@@ -1,5 +1,17 @@
 <pre>
-
+v1.2 versija:
+  1) Rule of 3: sukurtas destruktorius (~Studentas();), kopijavimo konstruktorius (Studentas(const Studentas &kitas);) ir kopijavimo priskyrimo
+  operatorius (Studentas &operator=(const Studentas &kitas);). Taip pat realizuoti perkėlimo konstruktorius (Studentas(Studentas &&kitas) noexcept;)
+  ir perkėlimo priskyrimo operatorius (Studentas &operator=(Studentas &&kitas) noexcept;), nes turint savą destruktorių kompiliatorius jų nesukuria.
+  Realizavimas yra Studentas.cpp faile, tikrinama main'e (meniu 7, funkcija Tikrinti_metodus()).
+  2) operator >> ir operator << realizavimas: operatoriai realizuoti kaip ne klasės funkcijos (ne friend, nes naudoja tik viešus metodus).
+  operator << išveda į ekraną ir į failą pačiame operatoriuje (if (&os == &std::cout)). Į ekraną išvedamas vardas, pavardė, pažymiai, egzaminas
+  ir galutiniai balai, o į failą member funkcija writeStudent() įrašo eilutę "Vardas Pavarde nd... egz", kurią vėl galima nuskaityti su >>.
+  operator >> realizuotas įvedimui iš konsolės ir iš failo (if (&is == &std::cin)). Jei įvedama iš konsolės, paklausiama, ar pažymius vesti ranka
+  (member funkcija ivestiRanka()), ar sugeneruoti (generuotiAtsitiktinai()). Jei įvedama iš failo, naudojama member funkcija readStudent(),
+  kuri nuskaito vieną eilutę. Visais atvejais galutinės reikšmės suskaičiuojamos su member funkcija skaiciuoti_galutinius(). Pabaigoje kiekvienas
+  operatorius grąžina stream'ą (operator >> - is, operator << - os). Meniu 7 studentai įvedami su cin >>, išvedami su cout <<, įrašomi į failą
+  isvestis.txt su << ir nuskaitomi atgal su >>. Meniu 1-6 veikia kaip v1.1.
 v1.1 tyrimas: kaip veikia programa v1.1 su skirtingais optimizavimo flag'ais.
 
 v1.1 1 Lentelė. Struct (v1.0) ir Class (v1.1) efektyvumo tyrimas su vector ir 3 strategija - vidutinis duomenų skaitymo iš failų greitis (vidurkiai iš 3 iteracijų)
