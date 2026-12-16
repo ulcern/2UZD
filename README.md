@@ -92,7 +92,7 @@ v1.1 6 Lentelė. Struct (v1.0) ir Class (v1.1) efektyvumo tyrimas su vector ir 3
 |               |    Class      |  0.467064 s  |  5.311229 s  |  0.491542 s  |  4.524817 s  |  0.467107 s  |  4.655294 s  |
 ---------------------------------------------------------------------------------------------------------------------------
 Mano class(skaičius).exe failo dydžiai naudojant skirtingus optimizavimo flagus class dalyke: 
-  O1: 190 145 KB.
+  O1: 190 KB.
   O2: 181 KB;
   O3: 181 KB.
 
