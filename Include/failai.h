@@ -1,8 +1,19 @@
 //Darbas su failais: generavimas, skaitymas, rašymas ir sugeneruotų failų dalijimas.
 #pragma once
+#include "Bibliotekos.h"
 #include "Studentas.h"
 #include "ivedimas.h" //Tikrinti_pabaiga
-#include "skaiciavimai.h" //Skaiciuoti_galutini, Rikiuoti, Strategija1-3
+#include "skaiciavimai.h" //Rikiuoti, Strategija1-3
+
+//Vieno failo testo laikai (sekundėmis).
+//v1.1: perkelta iš Studentas.h, nes Studentas.h dabar skirtas tik Studentas klasei.
+struct Laikai{
+    double skaitymas=0;
+    double rikiavimas=0;
+    double dalijimas=0;
+    double vargsiukai=0; //vargsiukų failo išvedimas
+    double kietiakiai=0; //kietiakų failo išvedimas
+};
 
 void Generuoti_faila(int kiekis, int nd_sk); //sukuria studentai<kiekis>.txt su atsitiktiniais pažymiais
 
@@ -37,8 +48,10 @@ void Skaityti_faila(Konteineris &Grupe){
     int nuskaityta=0;
     while(getline(F, eilute)){
         std::istringstream E(eilute);
-        Studentas Pirmas;
-        if(!(E>>Pirmas.vardas>>Pirmas.pavarde)) //tuscia eilute, todėl praleidziam
+        //v1.1: pirma viskas patikrinama vietiniuose kintamuosiuose, o Studentas sukuriamas tik iš teisingų duomenų.
+        string vardas, pavarde;
+        vector <int> paz;
+        if(!(E>>vardas>>pavarde)) //tuscia eilute, todėl praleidziam
             continue;
         string zodis;
         while(E>>zodis){
@@ -47,19 +60,18 @@ void Skaityti_faila(Konteineris &Grupe){
             char liko;
             //tinka tik sveikasis skaicius nuo 1 iki 10 (duh)
             if(sk>>laikinas_paz&&!(sk>>liko)&&laikinas_paz>=1&&laikinas_paz<=10)
-                Pirmas.paz.push_back(laikinas_paz);
+                paz.push_back(laikinas_paz);
             else
-                cout<<Pirmas.vardas<<" "<<Pirmas.pavarde<<": netinkamas pazymys '"<<zodis<<"' praleistas."<<endl;
+                cout<<vardas<<" "<<pavarde<<": netinkamas pazymys '"<<zodis<<"' praleistas."<<endl;
         }
-        if(Pirmas.paz.empty()){
-            cout<<Pirmas.vardas<<" "<<Pirmas.pavarde<<": nera pazymiu, studentas praleistas."<<endl;
+        if(paz.empty()){
+            cout<<vardas<<" "<<pavarde<<": nera pazymiu, studentas praleistas."<<endl;
             continue;
         }
         //paskutinis sk. eiluteje yra egzaminas, o likę nd
-        Pirmas.egz=Pirmas.paz.back();
-        Pirmas.paz.pop_back();
-        Skaiciuoti_galutini(Pirmas);
-        Grupe.push_back(Pirmas);
+        int egz=paz.back();
+        paz.pop_back();
+        Grupe.push_back(Studentas(vardas, pavarde, paz, egz)); //laikinas objektas -> perkėlimo konstruktorius
         nuskaityta++;
     }
     F.close();
@@ -77,22 +89,11 @@ void Skaityti_sugeneruota(string failo_vardas, Konteineris &Grupe){
     }
     string eilute;
     getline(F, eilute); //antraštė praleidžiama
-    while(getline(F, eilute)){
-        std::istringstream E(eilute);
-        Studentas Pirmas;
-        if(!(E>>Pirmas.vardas>>Pirmas.pavarde))
-            continue;
-        int laikinas_paz;
-        while(E>>laikinas_paz)
-            Pirmas.paz.push_back(laikinas_paz);
-        if(Pirmas.paz.empty())
-            continue;
-        //paskutinis sk. eilutėje yra egzaminas, o likę nd
-        Pirmas.egz=Pirmas.paz.back();
-        Pirmas.paz.pop_back();
-        Skaiciuoti_galutini(Pirmas);
-        Grupe.push_back(Pirmas);
-    }
+    //v1.1: visą eilutės skaitymą ir galutinių balų skaičiavimą atlieka Studentas::readStudent.
+    //Kol eilutės nuskaitomos sėkmingai, studentas pridedamas į konteinerį.
+    Studentas Pirmas;
+    while(Pirmas.readStudent(F))
+        Grupe.push_back(Pirmas); //kopijavimo konstruktorius (kaip v1.0), kad struct ir class palyginimas būtų sąžiningas
     F.close();
 }
 
@@ -124,11 +125,11 @@ void Rasyti_faila(const Konteineris &Grupe, string spr, string failo_vardas){
     }
     B<<endl;
     for(const auto &Past:Grupe){
-        B<<setw(20)<<left<<Past.vardas<<setw(20)<<left<<Past.pavarde;
+        B<<setw(20)<<left<<Past.vardas()<<setw(20)<<left<<Past.pavarde();
         if(spr=="vidurki"||spr=="abu")
-            B<<setw(18)<<left<<fixed<<setprecision(2)<<Past.galutinis;
+            B<<setw(18)<<left<<fixed<<setprecision(2)<<Past.galutinis();
         if(spr=="mediana"||spr=="abu")
-            B<<setw(18)<<left<<fixed<<setprecision(2)<<Past.mediana;
+            B<<setw(18)<<left<<fixed<<setprecision(2)<<Past.mediana();
         B<<endl;
     }
     std::ofstream R(failo_vardas);
