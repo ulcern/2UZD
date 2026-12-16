@@ -1,34 +1,35 @@
 #include "ivedimas.h"
-#include "skaiciavimai.h" //Rask_mediana
 
 Studentas Stud_iv(){
     int laikinas_paz;
-    Studentas Pirmas;
+    //v1.1: į Studentas laukus tiesiogiai rašyti nebegalima (jie private), todėl pirma pildomi vietiniai kintamieji.
+    string vardas, pavarde;
+    vector <int> paz;
+    int egz;
     cout<<"Iveskite studento duomenis: "<<endl;
-    cout<<"Vardas: "; cin>>Pirmas.vardas;
-    cout<<"Pavarde: "; cin>>Pirmas.pavarde;
-    cout<<"IVeskite "<<Pirmas.vardas<<" "<<Pirmas.pavarde<<" namu darbu pazymius (1-10). Noredami baigti juos vesti, iveskite 0."<<endl;
+    cout<<"Vardas: "; cin>>vardas;
+    cout<<"Pavarde: "; cin>>pavarde;
+    cout<<"IVeskite "<<vardas<<" "<<pavarde<<" namu darbu pazymius (1-10). Noredami baigti juos vesti, iveskite 0."<<endl;
     while(true){ //pažymių sk. iš anksto idk rašom, kol įves 0
-        cout<<"Pazymys nr. "<<Pirmas.paz.size()+1<<": ";
+        cout<<"Pazymys nr. "<<paz.size()+1<<": ";
         while(!(cin>>laikinas_paz)||laikinas_paz<0||laikinas_paz>10){
             Tikrinti_pabaiga();
-            cout<<"Duomuo neteisingai ivestas (galima ivesti tik sveikaji skaiciu nuo 1 iki 10, arba 0, jei norima baigti). Pazymys nr. "<<Pirmas.paz.size()+1<<": ";
+            cout<<"Duomuo neteisingai ivestas (galima ivesti tik sveikaji skaiciu nuo 1 iki 10, arba 0, jei norima baigti). Pazymys nr. "<<paz.size()+1<<": ";
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
         }
         if(laikinas_paz==0) //0 reiškia paž įvedimo pabaigą
             break;
-        Pirmas.paz.push_back(laikinas_paz);
+        paz.push_back(laikinas_paz);
     }
-    cout<<"Iveskite "<<Pirmas.vardas<<" "<<Pirmas.pavarde<<" egzamino pazymi: ";
-    while(!(cin>>Pirmas.egz)||Pirmas.egz<1||Pirmas.egz>10){
+    cout<<"Iveskite "<<vardas<<" "<<pavarde<<" egzamino pazymi: ";
+    while(!(cin>>egz)||egz<1||egz>10){
         Tikrinti_pabaiga();
         cout<<"Duomuo neteisingai ivestas (galima ivesti tik sveikaji skaiciu nuo 1 iki 10). Iveskite egzamino pazymi: ";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
-    Skaiciuoti_galutini(Pirmas);
-    return Pirmas;
+    return Studentas(vardas, pavarde, paz, egz); //konstruktorius iškart suskaičiuoja galutinius balus
 }
 
 Studentas Stud_iv_atsitiktinai(){
@@ -42,10 +43,12 @@ Studentas Stud_iv_atsitiktinai(){
     std::uniform_int_distribution<int> kiek(0, 20), pazymys(1, 10);
 
     int n, laikinas_paz;
-    Studentas Pirmas;
+    string vardas, pavarde;
+    vector <int> paz;
+    int egz;
     cout<<"Iveskite studento duomenis: "<<endl;
-    cout<<"Vardas: "; cin>>Pirmas.vardas;
-    cout<<"Pavarde: "; cin>>Pirmas.pavarde;
+    cout<<"Vardas: "; cin>>vardas;
+    cout<<"Pavarde: "; cin>>pavarde;
 
     //Atsitiktinis paz sk, todėl n gali buti ir 0.
     n=kiek(gen);
@@ -53,16 +56,15 @@ Studentas Stud_iv_atsitiktinai(){
 
     for(int a=0; a<n; a++){
         laikinas_paz=pazymys(gen);
-        Pirmas.paz.push_back(laikinas_paz);
+        paz.push_back(laikinas_paz);
         cout<<" "<<laikinas_paz;
     }
 
     //egz paž generuojamas nuo 1-10
-    Pirmas.egz=pazymys(gen);
-    cout<<endl<<"Egzamino rezultatas: "<<Pirmas.egz<<endl;
+    egz=pazymys(gen);
+    cout<<endl<<"Egzamino rezultatas: "<<egz<<endl;
 
-    Skaiciuoti_galutini(Pirmas);
-    return Pirmas;
+    return Studentas(vardas, pavarde, paz, egz); //konstruktorius iškart suskaičiuoja galutinius balus
 }
 
 //Jei įvestis pasibaigė (EOF - pvz. Ctrl+Z/Ctrl+D arba duomenys paduoti iš failo ir jie baigėsi),
