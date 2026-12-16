@@ -1,6 +1,5 @@
 #include "failai.h"
 #include "ivedimas.h" //Tikrinti_pabaiga
-#include "skaiciavimai.h" //Rask_mediana, Pagal_varda, Pagal_pavarde, Pagal_galutini, Padalinti
 
 //Sugeneruojame studentų failą txt sistemoje
 //pirma eilute antraste, toliau VardasX PavardeX, nd_sk nd pažymiai ir egzaminas.
