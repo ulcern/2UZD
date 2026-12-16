@@ -3,6 +3,7 @@
 //g++ -std=c++17 -O2 -Wall main.cpp ivedimas.cpp skaiciavimai.cpp failai.cpp -o studentai.exe; .\studentai.exe
 #pragma once
 #include "Studentas.h"
+#include "Bibliotekos.h"
 
 Studentas Stud_iv();
 Studentas Stud_iv_atsitiktinai();
