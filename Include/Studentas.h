@@ -4,16 +4,17 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include "Zmogus.h" //v1.5 yra bazinė klasė
 
 //Funkcijos, kurias galima paduoti į Studentas::galBalas (pagal jas skaičiuojama nd dalis).
 double Vidurkis(const std::vector<int> &paz);
 double Mediana(const std::vector<int> &paz); //pažymiai nukopijuojami viduje, todėl studento pažymiai nekeičiami
 
-class Studentas{
+//v1.5: Studentas yra išvestinė klasė iš Zmogus (public paveldėjimas: Studentas "yra" Zmogus).
+//vardas_ ir pavarde_ dabar paveldimi iš Zmogus, čia lieka tik tai, kas būdinga studentui.
+class Studentas : public Zmogus{
 //realizacija
 private:
-    std::string vardas_;
-    std::string pavarde_;
     std::vector<int> paz_; //namų darbų pažymiai
     int egz_; //egzaminas
     //Galutiniai balai suskaičiuojami vieną kartą (kai studentas sukuriamas arba nuskaitomas), nes rikiuojant ir dalijant į grupes jų prireikia labai daug kartų.
@@ -34,11 +35,10 @@ public:
     Studentas &operator=(const Studentas &kitas);
     Studentas &operator=(Studentas &&kitas) noexcept;
 
-    ~Studentas(); //destruktorius
+    ~Studentas() override; //destruktorius (virtualus, nes Zmogus destruktorius virtualus)
 
     //getters inline. Grąžina const nuorodą: nekopijuoja string, bet ir pakeisti neleidžia.
-    inline const std::string &vardas() const { return vardas_; }
-    inline const std::string &pavarde() const { return pavarde_; }
+    //vardas() ir pavarde() paveldimi iš Zmogus.
     inline const std::vector<int> &pazymiai() const { return paz_; }
     inline int egzaminas() const { return egz_; }
     inline double galutinis() const { return galutinis_; } //su vidurkiu
@@ -49,14 +49,17 @@ public:
 
     //setter: vienos eilutės "Vardas Pavarde nd1 nd2 bla bla bla egz" nuskaitymas. Tik taip objektą galima pakeisti.
     //Tuščios eilutės ir eilutės be pažymių praleidžiamos. Jei studento nuskaityti nepavyko, srautas būna fail() būsenos.
-    std::istream &readStudent(std::istream &is);
+    std::istream &readStudent(std::istream &is) override; //v1.5: realizuoja Zmogus grynai virtualią funkciją
 
     //v1.2: įvedimas klaviatūra (juos naudoja operator>>, kai srautas yra std::cin).
     std::istream &ivestiRanka(std::istream &is); //vardas, pavardė, nd (0=pabaiga), egzaminas
     std::istream &generuotiAtsitiktinai(std::istream &is); //vardas, pavardė įvedami, pažymiai sugeneruojami
 
     //v1.2: išvedimas tokiu pat formatu, kokį skaito readStudent: "Vardas Pavarde nd1 nd2 ... egz".
-    std::ostream &writeStudent(std::ostream &os) const;
+    std::ostream &writeStudent(std::ostream &os) const override;
+
+    //v1.5: išvedimas į ekraną (anksčiau buvo operator<< viduje). Realizuoja Zmogus grynai virtualią funkciją.
+    std::ostream &spausdinti(std::ostream &os) const override;
 };
 
 std::istream &operator>>(std::istream &is, Studentas &S);
