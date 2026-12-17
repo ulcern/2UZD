@@ -7,6 +7,8 @@
 
 //v1.1-v1.2 (iš projekto aplanko):
 //g++ -std=c++17 -O2 -Wall -IInclude sc/main.cpp sc/Studentas.cpp sc/ivedimas.cpp sc/skaiciavimai.cpp sc/failai.cpp -o studentai.exe; .\studentai.exe
+//v1.5 (pridėtas Zmogus.cpp):
+//g++ -std=c++17 -O2 -Wall -IInclude sc/main.cpp sc/Zmogus.cpp sc/Studentas.cpp sc/ivedimas.cpp sc/skaiciavimai.cpp sc/failai.cpp -o studentai.exe; .\studentai.exe
 //arba tiesiog run.bat (CMake)
 
 // .\studentai.exe
@@ -93,10 +95,11 @@ void Programa(string konteinerio_pav)
         cout<<"5 - sugeneruoti studentu faila"<<endl;
         cout<<"6 - padalinti sugeneruotus failus i vargsiukus ir kietiakius"<<endl;
         cout<<"7 - Rule of three ir >> << operatoriu tikrinimas"<<endl; //v1.2
+        cout<<"8 - abstrakcios Zmogus klases tikrinimas"<<endl; //v1.5
         cout<<"Pasirinkimas: ";
-        while(!(cin>>meniu)||meniu<1||meniu>7){
+        while(!(cin>>meniu)||meniu<1||meniu>8){
             Tikrinti_pabaiga();
-            cout<<"Skaicius neteisingai ivestas (galima ivesti tik nuo 1 iki 7). Prasau bandykite dar karta: ";
+            cout<<"Skaicius neteisingai ivestas (galima ivesti tik nuo 1 iki 8). Prasau bandykite dar karta: ";
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(),'\n');
         }
@@ -111,8 +114,13 @@ void Programa(string konteinerio_pav)
             cout<<S.vardas()<<" "<<S.pavarde()<<", galutinis (vid.): "<<fixed<<setprecision(2)<<S.galutinis()
                 <<", objekto adresas atmintyje ("<<konteinerio_pav<<"): "<<&S<<endl;
         }
-        else if(meniu==7) //v1.2: vietoj adresų išvedimo
+        else if(meniu==7){ //v1.2: vietoj adresų išvedimo
+            Zmogus::pranesimai=true; //v1.5: rodomi kopijavimo, perkėlimo ir destruktoriaus pranešimai
             Tikrinti_metodus();
+            Zmogus::pranesimai=false;
+        }
+        else if(meniu==8) //v1.5
+            Tikrinti_zmogu();
         else if(meniu==3)
             Skaityti_faila(Grupe);
         else if(meniu==5){
