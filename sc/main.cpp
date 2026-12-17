@@ -17,6 +17,8 @@
 #include "ivedimas.h"
 #include "skaiciavimai.h"
 #include "failai.h"
+#include "Zmogus.h" //v1.5
+#include <type_traits> //v1.5: is_abstract, is_base_of
 
 //v1.2: "Rule of three" metodų ir perdengtų >> << operatorių tikrinimas (meniu 7).
 void Tikrinti_metodus(){
@@ -60,6 +62,19 @@ void Tikrinti_metodus(){
         cout<<endl<<"s5 bloko viduje: "<<s5<<endl;
     } //čia kviečiamas s5 destruktorius
     cout<<"Bloko pabaiga - s5 destruktorius iskviestas automatiskai."<<endl;
+}
+
+//v1.5: abstrakčios Zmogus klasės tikrinimas (meniu 8).
+void Tikrinti_zmogu(){
+    //Zmogus objekto sukurti negalima. Atkomentavus eilutę žemiau, programa nesikompiliuoja:
+    //"cannot declare variable 'z' to be of abstract type 'Zmogus'" (nes Zmogus turi grynai virtualių funkcijų).
+    //Zmogus z;
+    //static_assert tikrina kompiliavimo metu: jei sąlyga netenkinama, programa nesikompiliuoja.
+    static_assert(std::is_abstract<Zmogus>::value, "Zmogus turi buti abstrakti klase");
+    static_assert(std::is_base_of<Zmogus, Studentas>::value, "Studentas turi buti isvestine is Zmogus");
+    cout<<endl<<"Zmogus yra abstrakti klase: taip (Zmogus objekto sukurti negalima)"<<endl;
+    cout<<"Studentas isvestine is Zmogus: taip"<<endl;
+    cout<<"Rule of three su Studentas - zr. meniu 7"<<endl;
 }
 
 //v0.3: visa programa (meniu) yra šablonas. Konteineris yra vector<Studentas> arba list<Studentas>,
