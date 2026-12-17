@@ -1,4 +1,7 @@
 <pre>
+
+  <img width="995" height="487" alt="image" src="https://github.com/user-attachments/assets/d85fe878-73ea-4d22-b555-e0d0fdf47482" />
+
 v1.5 versija:
   Sukurta bazinė abstrakti klasė Zmogus (Zmogus.h, Zmogus.cpp), kurioje saugomas vardas vardas_ ir pavardė pavarde_. Iš jos išvestine
   klase padaryta Studentas klasė (class Studentas : public Zmogus). Zmogus yra abstrakti, nes spausdinti(), writeStudent() ir readStudent()
