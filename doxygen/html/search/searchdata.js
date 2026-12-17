@@ -1,10 +1,11 @@
 var indexSectionsWithContent =
 {
-  0: "bdefgiklmoprstvwz~",
+  0: "bcdefgiklmoprstvwz~",
   1: "lsz",
-  2: "bfimsz",
+  2: "bfimstz",
   3: "egikmoprstvwz~",
-  4: "degkmprsv"
+  4: "degkmprsv",
+  5: "c"
 };
 
 var indexSectionNames =
@@ -13,7 +14,8 @@ var indexSectionNames =
   1: "classes",
   2: "files",
   3: "functions",
-  4: "variables"
+  4: "variables",
+  5: "defines"
 };
 
 var indexSectionLabels =
@@ -22,6 +24,7 @@ var indexSectionLabels =
   1: "Classes",
   2: "Files",
   3: "Functions",
-  4: "Variables"
+  4: "Variables",
+  5: "Macros"
 };
 

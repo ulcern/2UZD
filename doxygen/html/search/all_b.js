@@ -1,8 +1,14 @@
 var searchData=
 [
-  ['rasyti_5ffaila_0',['Rasyti_faila',['../failai_8h.html#a82a977a1a9fbb06f5973c4bfe2926484',1,'failai.h']]],
-  ['readstudent_1',['readStudent',['../class_studentas.html#ae314a89464d756c76d573f81396a439a',1,'Studentas::readStudent()'],['../class_zmogus.html#a469d1f04ac6c5625a3ff5105a260947d',1,'Zmogus::readStudent()']]],
-  ['rikiavimas_2',['rikiavimas',['../struct_laikai.html#a44207b8324a756eaed40ce768dc4ef34',1,'Laikai']]],
-  ['rikiuoti_3',['Rikiuoti',['../skaiciavimai_8h.html#ad6267bf1a6b6ee508e214b04f39b93f9',1,'Rikiuoti(vector&lt; Studentas &gt; &amp;Grupe, int rikiuoti):&#160;skaiciavimai.cpp'],['../skaiciavimai_8h.html#a643f1ee7fb45fad83b77f05be3151a79',1,'Rikiuoti(list&lt; Studentas &gt; &amp;Grupe, int rikiuoti):&#160;skaiciavimai.cpp'],['../skaiciavimai_8cpp.html#ad6267bf1a6b6ee508e214b04f39b93f9',1,'Rikiuoti(vector&lt; Studentas &gt; &amp;Grupe, int rikiuoti):&#160;skaiciavimai.cpp'],['../skaiciavimai_8cpp.html#a643f1ee7fb45fad83b77f05be3151a79',1,'Rikiuoti(list&lt; Studentas &gt; &amp;Grupe, int rikiuoti):&#160;skaiciavimai.cpp']]],
-  ['rikiuoti_5fmazejant_4',['Rikiuoti_mazejant',['../skaiciavimai_8h.html#a2cdfa2848635281ac9b2d84409285903',1,'Rikiuoti_mazejant(vector&lt; Studentas &gt; &amp;Grupe):&#160;skaiciavimai.cpp'],['../skaiciavimai_8h.html#a7a357648c0d23e2a68b604468e0eb7f3',1,'Rikiuoti_mazejant(list&lt; Studentas &gt; &amp;Grupe):&#160;skaiciavimai.cpp'],['../skaiciavimai_8cpp.html#a2cdfa2848635281ac9b2d84409285903',1,'Rikiuoti_mazejant(vector&lt; Studentas &gt; &amp;Grupe):&#160;skaiciavimai.cpp'],['../skaiciavimai_8cpp.html#a7a357648c0d23e2a68b604468e0eb7f3',1,'Rikiuoti_mazejant(list&lt; Studentas &gt; &amp;Grupe):&#160;skaiciavimai.cpp']]]
+  ['pagal_5fgalutini_0',['Pagal_galutini',['../_studentas_8h.html#aacce1dac89956a57e6beaef226400d84',1,'Pagal_galutini(const Studentas &amp;a, const Studentas &amp;b):&#160;Studentas.cpp'],['../_studentas_8cpp.html#aacce1dac89956a57e6beaef226400d84',1,'Pagal_galutini(const Studentas &amp;a, const Studentas &amp;b):&#160;Studentas.cpp']]],
+  ['pagal_5fgalutini_5fmazejant_1',['Pagal_galutini_mazejant',['../_studentas_8h.html#a68618332c58cc1396869e6f71f376e23',1,'Pagal_galutini_mazejant(const Studentas &amp;a, const Studentas &amp;b):&#160;Studentas.cpp'],['../_studentas_8cpp.html#a68618332c58cc1396869e6f71f376e23',1,'Pagal_galutini_mazejant(const Studentas &amp;a, const Studentas &amp;b):&#160;Studentas.cpp']]],
+  ['pagal_5fpavarde_2',['Pagal_pavarde',['../_studentas_8h.html#a82c57f403c6171468e8f4a256f4e4e10',1,'Pagal_pavarde(const Studentas &amp;a, const Studentas &amp;b):&#160;Studentas.cpp'],['../_studentas_8cpp.html#a82c57f403c6171468e8f4a256f4e4e10',1,'Pagal_pavarde(const Studentas &amp;a, const Studentas &amp;b):&#160;Studentas.cpp']]],
+  ['pagal_5fvarda_3',['Pagal_varda',['../_studentas_8h.html#a341a04000e837c5c8211b44c2ccfe6e4',1,'Pagal_varda(const Studentas &amp;a, const Studentas &amp;b):&#160;Studentas.cpp'],['../_studentas_8cpp.html#a341a04000e837c5c8211b44c2ccfe6e4',1,'Pagal_varda(const Studentas &amp;a, const Studentas &amp;b):&#160;Studentas.cpp']]],
+  ['paleisti_5ftestus_4',['Paleisti_testus',['../main_8cpp.html#a1f7566eaa2ce4301d5bc6a87e4523903',1,'Paleisti_testus():&#160;Testai.cpp'],['../_testai_8cpp.html#a1f7566eaa2ce4301d5bc6a87e4523903',1,'Paleisti_testus():&#160;Testai.cpp']]],
+  ['pavarde_5',['pavarde',['../class_zmogus.html#a67cbc20c9554324502d140eb05370be8',1,'Zmogus']]],
+  ['pavarde_5f_6',['pavarde_',['../class_zmogus.html#a85cd6103a5f887059263d15413a3f081',1,'Zmogus']]],
+  ['paz_5f_7',['paz_',['../class_studentas.html#ac09fb288689efa743b13b9449967923a',1,'Studentas']]],
+  ['pazymiai_8',['pazymiai',['../class_studentas.html#aea1ca7ee71ee44fb216d391e1a7fc080',1,'Studentas']]],
+  ['pranesimai_9',['pranesimai',['../class_zmogus.html#aefcecc09dcc5baf4df558c82441a9e60',1,'Zmogus']]],
+  ['programa_10',['Programa',['../main_8cpp.html#ac6648bf621c7f387f2959142a000c052',1,'main.cpp']]]
 ];

@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['kietiakas_0',['Kietiakas',['../_studentas_8h.html#a97d750a117c1e9bf433397cf55395378',1,'Studentas.h']]],
-  ['kietiakiai_1',['kietiakiai',['../struct_laikai.html#afe724fe8fbb189e20725a4c293456632',1,'Laikai']]]
+  ['ivedimas_2ecpp_0',['ivedimas.cpp',['../ivedimas_8cpp.html',1,'']]],
+  ['ivedimas_2eh_1',['ivedimas.h',['../ivedimas_8h.html',1,'']]],
+  ['ivestiranka_2',['ivestiRanka',['../class_studentas.html#ae2b629cb3db4f27e962719c12984e1ea',1,'Studentas']]]
 ];

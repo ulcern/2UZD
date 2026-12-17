@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['dalijimas_0',['dalijimas',['../struct_laikai.html#a761dba921d5bd9f5d3f5f6cf19cd9dcc',1,'Laikai']]]
+  ['catch_5fconfig_5frunner_0',['CATCH_CONFIG_RUNNER',['../_testai_8cpp.html#a34b4c3eca7342fbc4cba090d02139902',1,'Testai.cpp']]]
 ];
