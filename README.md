@@ -1,5 +1,10 @@
 <pre>
 
+  Buvo sukurtas doxygen su pradiniais v1.5 failais per clion ir paskui atnaujintas.
+Panaudoti Catch2 testai iš https://github.com/catchorg/Catch2/releases/tag/v2.13.10 (failas Include/catch2/catch.hpp). 
+Sukūriau 4 testus sc/Testai.cpp faile: TEST_CASE("Default konstruktorius", "[konstruktorius]"), TEST_CASE("Kopijavimo konstruktorius", "[kopijavimas]"), TEST_CASE("Kopijavimo priskyrimo operatorius", "[kopijavimas]") ir TEST_CASE("Nuskaitymas is srauto ir galutinis balas", "[getteriai]"). Testai tikrina klasės Studentas (išvestinės iš Zmogus) veikimą: default konstruktorių, kopijavimo konstruktorių, kopijavimo priskyrimo operatorių, nuskaitymą iš srauto, getterius ir galutinio balo skaičiavimą (su vidurkiu ir mediana).
+  Testai paleidžiami per meniu punktą 9 (jį reikia pačiam pasirinkti).
+  Tikrinant kodą jis visus testus praėjo (All tests passed (18 assertions in 4 test cases)), tai matoma nuotraukoje.
   <img width="995" height="487" alt="image" src="https://github.com/user-attachments/assets/d85fe878-73ea-4d22-b555-e0d0fdf47482" />
 
 v1.5 versija:
