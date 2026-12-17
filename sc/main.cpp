@@ -9,6 +9,8 @@
 //g++ -std=c++17 -O2 -Wall -IInclude sc/main.cpp sc/Studentas.cpp sc/ivedimas.cpp sc/skaiciavimai.cpp sc/failai.cpp -o studentai.exe; .\studentai.exe
 //v1.5 (pridėtas Zmogus.cpp):
 //g++ -std=c++17 -O2 -Wall -IInclude sc/main.cpp sc/Zmogus.cpp sc/Studentas.cpp sc/ivedimas.cpp sc/skaiciavimai.cpp sc/failai.cpp -o studentai.exe; .\studentai.exe
+//v2.0 (pridėti Catch2 testai):
+//g++ -std=c++17 -O2 -Wall -IInclude sc/main.cpp sc/Zmogus.cpp sc/Studentas.cpp sc/ivedimas.cpp sc/skaiciavimai.cpp sc/failai.cpp sc/Testai.cpp -o studentai.exe; .\studentai.exe
 //arba tiesiog run.bat (CMake)
 
 // .\studentai.exe
@@ -21,6 +23,8 @@
 #include "failai.h"
 #include "Zmogus.h" //v1.5
 #include <type_traits> //v1.5: is_abstract, is_base_of
+
+int Paleisti_testus(); //v2.0: Catch2 unit testai (sc/Testai.cpp)
 
 //v1.2: "Rule of three" metodų ir perdengtų >> << operatorių tikrinimas (meniu 7).
 void Tikrinti_metodus(){
@@ -96,10 +100,11 @@ void Programa(string konteinerio_pav)
         cout<<"6 - padalinti sugeneruotus failus i vargsiukus ir kietiakius"<<endl;
         cout<<"7 - Rule of three ir >> << operatoriu tikrinimas"<<endl; //v1.2
         cout<<"8 - abstrakcios Zmogus klases tikrinimas"<<endl; //v1.5
+        cout<<"9 - unit testai (Catch2)"<<endl; //v2.0
         cout<<"Pasirinkimas: ";
-        while(!(cin>>meniu)||meniu<1||meniu>8){
+        while(!(cin>>meniu)||meniu<1||meniu>9){
             Tikrinti_pabaiga();
-            cout<<"Skaicius neteisingai ivestas (galima ivesti tik nuo 1 iki 8). Prasau bandykite dar karta: ";
+            cout<<"Skaicius neteisingai ivestas (galima ivesti tik nuo 1 iki 9). Prasau bandykite dar karta: ";
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(),'\n');
         }
@@ -121,6 +126,11 @@ void Programa(string konteinerio_pav)
         }
         else if(meniu==8) //v1.5
             Tikrinti_zmogu();
+        else if(meniu==9){ //v2.0
+            Zmogus::pranesimai=true; //matosi, kada kviečiami kopijavimo metodai ir destruktoriai
+            Paleisti_testus();
+            Zmogus::pranesimai=false;
+        }
         else if(meniu==3)
             Skaityti_faila(Grupe);
         else if(meniu==5){
