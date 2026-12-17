@@ -1,4 +1,18 @@
 <pre>
+v1.5 versija:
+  Sukurta bazinė abstrakti klasė Zmogus (Zmogus.h, Zmogus.cpp), kurioje saugomas vardas vardas_ ir pavardė pavarde_. Iš jos išvestine
+  klase padaryta Studentas klasė (class Studentas : public Zmogus). Zmogus yra abstrakti, nes spausdinti(), writeStudent() ir readStudent()
+  padarytos grynai virtualiomis (= 0). Programa nesikompiliuoja, kai main'e nuimamas komentaras nuo Zmogus z; ir gauname klaidą:
+  "error: cannot declare variable 'z' to be of abstract type 'Zmogus'", tai įrodo, kad Zmogus klasė yra abstrakti (meniu 8).
+  Studentas palaiko v1.2 trejų metodų taisyklę: kopijavimo konstruktorius, kopijavimo priskyrimo operatorius ir destruktorius (ir perkėlimo
+  metodai) iškviečia atitinkamą Zmogus metodą. Tikrinama meniu 7.
+  <img width="830" height="352" alt="Screenshot1" src="https://github.com/user-attachments/assets/a9e203d8-d35c-4204-9ca1-8f687c041362" />
+<img width="847" height="515" alt="screenshot2" src="https://github.com/user-attachments/assets/283ae2b6-be08-4252-b080-477065b5ee8d" />
+  <img width="1491" height="637" alt="screenshot2 5" src="https://github.com/user-attachments/assets/f248a1e7-7100-424f-b481-0e6e7fc61fdc" />
+<img width="1490" height="332" alt="screenshot3" src="https://github.com/user-attachments/assets/75e641ff-50d4-4e7d-bfa0-7e9d44953fc3" />
+
+
+  
 v1.2 versija:
   1) Rule of 3: sukurtas destruktorius (~Studentas();), kopijavimo konstruktorius (Studentas(const Studentas &kitas);) ir kopijavimo priskyrimo
   operatorius (Studentas &operator=(const Studentas &kitas);). Taip pat realizuoti perkėlimo konstruktorius (Studentas(Studentas &&kitas) noexcept;)
