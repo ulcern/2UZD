@@ -35,7 +35,7 @@ double Mediana(const std::vector<int> &paz){
 Studentas::Studentas() : egz_(0), galutinis_(0.0), mediana_(0.0) {}
 
 Studentas::Studentas(const std::string &vardas, const std::string &pavarde, const std::vector<int> &paz, int egz)
-    : vardas_(vardas), pavarde_(pavarde), paz_(paz), egz_(egz), galutinis_(0.0), mediana_(0.0) {
+    : Zmogus(vardas, pavarde), paz_(paz), egz_(egz), galutinis_(0.0), mediana_(0.0) { //v1.5: vardą ir pavardę nustato Zmogus konstruktorius
     skaiciuoti_galutinius();
 }
 
@@ -45,13 +45,14 @@ Studentas::Studentas(std::istream &is) : egz_(0), galutinis_(0.0), mediana_(0.0)
 }
 
 //kopijavimo konstruktorius: naujas objektas - tiksli kito kopija (string ir vector kopijuoja savo duomenis)
+//v1.5: Zmogus dalį (vardą, pavardę) nukopijuoja Zmogus kopijavimo konstruktorius.
 Studentas::Studentas(const Studentas &kitas)
-    : vardas_(kitas.vardas_), pavarde_(kitas.pavarde_), paz_(kitas.paz_),
+    : Zmogus(kitas), paz_(kitas.paz_),
       egz_(kitas.egz_), galutinis_(kitas.galutinis_), mediana_(kitas.mediana_) {}
 
 //perkėlimo konstruktorius
 Studentas::Studentas(Studentas &&kitas) noexcept
-    : vardas_(std::move(kitas.vardas_)), pavarde_(std::move(kitas.pavarde_)), paz_(std::move(kitas.paz_)),
+    : Zmogus(std::move(kitas)), paz_(std::move(kitas.paz_)), //v1.5: Zmogus perkelia tik savo dalį, todėl paz_ dar galima perkelti
       egz_(kitas.egz_), galutinis_(kitas.galutinis_), mediana_(kitas.mediana_) {
     kitas.egz_=0;
     kitas.galutinis_=0.0;
@@ -61,8 +62,7 @@ Studentas::Studentas(Studentas &&kitas) noexcept
 //kopijavimo priskyrimas: S1=S2;
 Studentas &Studentas::operator=(const Studentas &kitas){
     if(this!=&kitas){ //apsauga nuo S=S
-        vardas_=kitas.vardas_;
-        pavarde_=kitas.pavarde_;
+        Zmogus::operator=(kitas); //v1.5: vardą ir pavardę priskiria Zmogus
         paz_=kitas.paz_;
         egz_=kitas.egz_;
         galutinis_=kitas.galutinis_;
@@ -74,8 +74,7 @@ Studentas &Studentas::operator=(const Studentas &kitas){
 //perkėlimo priskyrimas: S1=std::move(S2);
 Studentas &Studentas::operator=(Studentas &&kitas) noexcept{
     if(this!=&kitas){
-        vardas_=std::move(kitas.vardas_);
-        pavarde_=std::move(kitas.pavarde_);
+        Zmogus::operator=(std::move(kitas)); //v1.5: Zmogus perkelia vardą ir pavardę
         paz_=std::move(kitas.paz_);
         egz_=kitas.egz_;
         galutinis_=kitas.galutinis_;
