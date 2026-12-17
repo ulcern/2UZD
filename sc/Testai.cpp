@@ -1,7 +1,7 @@
 //v2.0: Unit testai su Catch2 (meniu 9).
 //CATCH_CONFIG_RUNNER: main() funkciją rašome patys, o Catch2 testus paleidžiame iš meniu.
 #define CATCH_CONFIG_RUNNER
-#include "catch2/catch.hpp"
+#include "catch.hpp"
 #include "Studentas.h"
 #include <sstream>
 
