@@ -48,7 +48,9 @@ Studentas::Studentas(std::istream &is) : egz_(0), galutinis_(0.0), mediana_(0.0)
 //v1.5: Zmogus dalį (vardą, pavardę) nukopijuoja Zmogus kopijavimo konstruktorius.
 Studentas::Studentas(const Studentas &kitas)
     : Zmogus(kitas), paz_(kitas.paz_),
-      egz_(kitas.egz_), galutinis_(kitas.galutinis_), mediana_(kitas.mediana_) {}
+      egz_(kitas.egz_), galutinis_(kitas.galutinis_), mediana_(kitas.mediana_) {
+    if(pranesimai) std::cout<<"Kopijavimo konstruktorius iskviestas studentui "<<vardas_<<" "<<pavarde_<<std::endl; //v1.5
+}
 
 //perkėlimo konstruktorius
 Studentas::Studentas(Studentas &&kitas) noexcept
@@ -57,6 +59,7 @@ Studentas::Studentas(Studentas &&kitas) noexcept
     kitas.egz_=0;
     kitas.galutinis_=0.0;
     kitas.mediana_=0.0;
+    if(pranesimai) std::cout<<"Perkelimo konstruktorius iskviestas studentui "<<vardas_<<" "<<pavarde_<<std::endl; //v1.5
 }
 
 //kopijavimo priskyrimas: S1=S2;
@@ -67,6 +70,7 @@ Studentas &Studentas::operator=(const Studentas &kitas){
         egz_=kitas.egz_;
         galutinis_=kitas.galutinis_;
         mediana_=kitas.mediana_;
+        if(pranesimai) std::cout<<"Kopijavimo priskyrimo operatorius iskviestas studentui "<<vardas_<<" "<<pavarde_<<std::endl; //v1.5
     }
     return *this;
 }
@@ -82,6 +86,7 @@ Studentas &Studentas::operator=(Studentas &&kitas) noexcept{
         kitas.egz_=0;
         kitas.galutinis_=0.0;
         kitas.mediana_=0.0;
+        if(pranesimai) std::cout<<"Perkelimo priskyrimo operatorius iskviestas studentui "<<vardas_<<" "<<pavarde_<<std::endl; //v1.5
     }
     return *this;
 }
@@ -89,6 +94,7 @@ Studentas &Studentas::operator=(Studentas &&kitas) noexcept{
 //destruktorius: string ir vector atmintį atlaisvina patys, todėl ranka nieko trinti nereikia.
 //paz_.clear() parodo, kad studento duomenys sunaikinami kartu su objektu.
 Studentas::~Studentas(){
+    if(pranesimai) std::cout<<"Destruktorius iskviestas studentui "<<vardas_<<" "<<pavarde_<<std::endl; //v1.5
     paz_.clear();
 }
 
@@ -199,6 +205,16 @@ std::ostream &Studentas::writeStudent(std::ostream &os) const{
     return os;
 }
 
+//v1.5: išvedimas į ekraną (vardas, pavardė, nd, egzaminas, galutiniai balai)
+std::ostream &Studentas::spausdinti(std::ostream &os) const{
+    os<<std::setw(15)<<std::left<<vardas_<<std::setw(15)<<std::left<<pavarde_<<"ND:";
+    for(int p:paz_)
+        os<<" "<<p;
+    os<<" | Egz: "<<egz_<<std::fixed<<std::setprecision(2)
+      <<" | Galutinis (Vid.): "<<galutinis_<<" | Galutinis (Med.): "<<mediana_;
+    return os;
+}
+
 
 //ne nario funkcijos
 
@@ -219,12 +235,7 @@ std::istream &operator>>(std::istream &is, Studentas &S){
 std::ostream &operator<<(std::ostream &os, const Studentas &S){
     if(&os!=&std::cout)
         return S.writeStudent(os);
-    os<<std::setw(15)<<std::left<<S.vardas()<<std::setw(15)<<std::left<<S.pavarde()<<"ND:";
-    for(int p:S.pazymiai())
-        os<<" "<<p;
-    os<<" | Egz: "<<S.egzaminas()<<std::fixed<<std::setprecision(2)
-      <<" | Galutinis (Vid.): "<<S.galutinis()<<" | Galutinis (Med.): "<<S.mediana();
-    return os;
+    return S.spausdinti(os); //v1.5: ekrano formatas perkeltas į spausdinti()
 }
 
 //sort naudoja šias funkcijas 2 stud. palyginti: true, jei a turi eiti prieš b.
